@@ -1,6 +1,6 @@
 CREATE TABLE project(
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    team_id BIGINT NOT NULL REFERENCES team(id),
     jira_id TEXT UNIQUE NOT NULL,
-    name TEXT NOT NULL,
-    team_id BIGINT NOT NULL REFERENCES team(id)
+    name TEXT NOT NULL
 );
