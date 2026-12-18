@@ -1,0 +1,1 @@
+# QA-Intel-Platform
