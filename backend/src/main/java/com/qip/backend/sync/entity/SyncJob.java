@@ -70,7 +70,7 @@ public class SyncJob {
         }
 
         if (this.status != SyncJobStatus.RUNNING){
-            throw new IllegalArgumentException("Sync job already completed");
+            throw new IllegalStateException("Sync job already completed");
         }
 
         this.status = syncJobStatus;

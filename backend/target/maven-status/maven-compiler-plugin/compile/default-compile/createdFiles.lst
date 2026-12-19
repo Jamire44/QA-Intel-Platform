@@ -1,4 +1,5 @@
 com/qip/backend/sync/controller/SyncJobController.class
+com/qip/backend/sync/enums/SyncJobStatus.class
 com/qip/backend/sync/repository/SyncJobRepository.class
 com/qip/backend/sync/DTOs/SyncJobDto.class
 com/qip/backend/BackendApplication.class
