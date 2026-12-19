@@ -41,7 +41,7 @@ public class SyncJobService {
     }
 
     @Transactional
-    private SyncJobDto completeSyncJob(Long syncId, SyncJobStatus status){
+    public SyncJobDto completeSyncJob(Long syncId, SyncJobStatus status){
 
         SyncJob syncJob = syncJobRepository.findById(syncId)
                 .orElseThrow(() -> new IllegalArgumentException("Sync Job Not Found"));
