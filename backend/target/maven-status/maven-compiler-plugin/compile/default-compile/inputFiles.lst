@@ -1,2 +1,6 @@
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/BackendApplication.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/DTOs/SyncJobDto.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/controller/SyncJobController.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/entity/SyncJob.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/repository/SyncJobRepository.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/service/SyncJobService.java
