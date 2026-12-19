@@ -1,2 +1,6 @@
-main/java/com/qip/backend/sync/entity/SyncJob.class
+com/qip/backend/sync/controller/SyncJobController.class
+com/qip/backend/sync/repository/SyncJobRepository.class
+com/qip/backend/sync/DTOs/SyncJobDto.class
 com/qip/backend/BackendApplication.class
+com/qip/backend/sync/entity/SyncJob.class
+com/qip/backend/sync/service/SyncJobService.class
