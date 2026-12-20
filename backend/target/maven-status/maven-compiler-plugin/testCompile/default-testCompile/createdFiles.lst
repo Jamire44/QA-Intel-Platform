@@ -1,3 +1,4 @@
+com/qip/backend/sync/SyncJobServiceTest.class
 com/qip/backend/sync/SyncJobTest.class
 com/qip/backend/BackendApplicationTests.class
-com/qip/backend/sync/SyncJobServiceTest.class
+com/qip/backend/sync/SyncAttemptTest.class
