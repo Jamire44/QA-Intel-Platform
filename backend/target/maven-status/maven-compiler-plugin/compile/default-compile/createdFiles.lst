@@ -1,7 +1,10 @@
 com/qip/backend/sync/controller/SyncJobController.class
 com/qip/backend/sync/enums/SyncJobStatus.class
 com/qip/backend/sync/repository/SyncJobRepository.class
+com/qip/backend/sync/enums/SourceIdentifier.class
 com/qip/backend/sync/DTOs/SyncJobDto.class
+com/qip/backend/sync/DTOs/SyncAttemptDto.class
 com/qip/backend/BackendApplication.class
 com/qip/backend/sync/entity/SyncJob.class
 com/qip/backend/sync/service/SyncJobService.class
+com/qip/backend/sync/entity/SyncAttempt.class
