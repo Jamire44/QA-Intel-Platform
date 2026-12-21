@@ -28,7 +28,7 @@ public class SyncJobController {
 
     @PostMapping
     public void startSync(){
-
+        syncJobService.startSyncJob();
     }
 
 }
