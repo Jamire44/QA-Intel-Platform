@@ -135,6 +135,7 @@ public class SyncAttempt {
     }
 
 
+
     public void failed(Instant finishedAt, String reason){
         if (this.status != SyncJobStatus.RUNNING)
             throw new IllegalStateException("This sync has already concluded");

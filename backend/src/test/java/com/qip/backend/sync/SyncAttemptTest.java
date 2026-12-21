@@ -185,4 +185,16 @@ public class SyncAttemptTest {
         );
     }
 
+    @Test
+    void succeedAlreadyConcluded(){
+        SyncJob syncJob = new SyncJob(STARTED);
+
+        SyncAttempt syncAttempt = new SyncAttempt(syncJob, 1L, SourceIdentifier.JIRA, STARTED, PREV_CURSOR);
+        syncAttempt.succeed(FINISHED, NEW_CURSOR);
+
+        assertThrows(IllegalStateException.class,
+                () -> syncAttempt.succeed(FINISHED, NEW_CURSOR)
+        );
+    }
+
 }

@@ -8,6 +8,7 @@ import com.qip.backend.sync.repository.SyncAttemptRepository;
 import org.hibernate.boot.jaxb.SourceType;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.html.Option;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -30,8 +31,10 @@ public class SyncAttemptService {
                 .toList();
     }
 
-    public Optional<SyncAttempt> getPreviousCursor(Long projectId, SourceIdentifier source, SyncJobStatus status){
-        return syncAttemptRepository.findFirstByProjectIdAndSourceIdentifierAndStatusOrderByFinishedAtDesc(projectId, source, status);
+    public Instant getLastSuccessfulCursor(Long projectId, SourceIdentifier source){
+        Optional<SyncAttempt> syncAttempt = syncAttemptRepository.findFirstByProjectIdAndSourceIdentifierAndStatusOrderByFinishedAtDesc(projectId, source, SyncJobStatus.SUCCESSFUL);
+        return syncAttempt.map(SyncAttempt::getNewCursor)
+                .orElse(null);
     }
 
 
