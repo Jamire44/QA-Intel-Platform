@@ -9,7 +9,7 @@ import java.time.Instant;
 @Table(name = "sync_job")
 public class SyncJob {
 
-    // JPA No-aRG constructor
+    // JPA No-Arg constructor
     protected SyncJob(){}
 
     public SyncJob(Instant startedAt){
@@ -50,6 +50,7 @@ public class SyncJob {
     public SyncJobStatus getStatus() {
         return status;
     }
+
 
     public void complete(SyncJobStatus syncJobStatus, Instant finishedAt){
 
