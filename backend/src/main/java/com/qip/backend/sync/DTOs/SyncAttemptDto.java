@@ -1,9 +1,7 @@
 package com.qip.backend.sync.DTOs;
 
-import com.qip.backend.sync.entity.SyncJob;
 import com.qip.backend.sync.enums.SourceIdentifier;
 import com.qip.backend.sync.enums.SyncJobStatus;
-import jakarta.persistence.*;
 
 import java.time.Instant;
 

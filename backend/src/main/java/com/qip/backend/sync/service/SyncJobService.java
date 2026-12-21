@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -18,6 +19,12 @@ public class SyncJobService {
 
     public SyncJobService(SyncJobRepository syncJobRepository) {
         this.syncJobRepository = syncJobRepository;
+    }
+
+    public SyncJobDto findSyncJobById(Long id){
+        Optional<SyncJob> syncJob = syncJobRepository.findById(id);
+        return syncJob.map(this::toSyncJobDto)
+                .orElseThrow(() -> new NoSuchElementException("Sync job not found"));
     }
 
     public List<SyncJobDto> findAllSyncJobs(){

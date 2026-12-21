@@ -1,5 +1,6 @@
 package com.qip.backend.sync;
 
+import com.qip.backend.sync.DTOs.SyncAttemptDto;
 import com.qip.backend.sync.entity.SyncAttempt;
 import com.qip.backend.sync.entity.SyncJob;
 import com.qip.backend.sync.enums.SourceIdentifier;
@@ -14,10 +15,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.time.Instant;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:postgresql://localhost:5434/qip_test")
@@ -327,5 +328,104 @@ public class SyncAttemptServiceTest {
         assertEquals(null, nullOptionalSync2);
 
     }
+
+    @Test
+    void startSyncAttemptNoSuchElement(){
+        Instant prevCursor = Instant.parse("2026-12-19T12:00:00Z");
+        Instant startedAt = Instant.parse("2026-12-20T12:00:00Z");
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectPaymentsId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id ,jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "1444",
+                "Payments"
+        );
+
+        SyncJob syncJob = new SyncJob(startedAt);
+        syncJobRepository.save(syncJob);
+
+        SyncAttempt syncAttempt = new SyncAttempt(syncJob, projectPaymentsId, SourceIdentifier.JIRA, startedAt, prevCursor);
+
+        assertThrows(NoSuchElementException.class,
+                () -> syncAttemptService.startSyncAttempt(123L, projectPaymentsId, SourceIdentifier.JIRA)
+        );
+    }
+
+    @Test
+    void startSyncAttemptSuccessful(){
+        Instant prevCursor = Instant.parse("2026-12-19T12:00:00Z");
+        Instant currentCursor = Instant.parse("2026-12-21T12:05:00Z");
+        Instant startedAt = Instant.parse("2026-12-20T12:00:00Z");
+        Instant finishedAt = Instant.parse("2026-12-22T12:00:00Z");
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectPaymentsId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id ,jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "1444",
+                "Payments"
+        );
+
+        SyncJob syncJob = new SyncJob(startedAt);
+        syncJobRepository.save(syncJob);
+
+        SyncAttempt syncAttempt = new SyncAttempt(syncJob, projectPaymentsId, SourceIdentifier.JIRA, startedAt, prevCursor);
+        SyncAttemptDto syncAttemptDto = syncAttemptService.startSyncAttempt(syncJob.getId(), projectPaymentsId, SourceIdentifier.JIRA);
+
+        SyncAttempt synced = syncAttemptRepository.getReferenceById(syncAttemptDto.id());
+
+        assertEquals(SyncJobStatus.RUNNING, synced.getStatus());
+    }
+
+
+    @Test
+    void startSyncAttemptStatusNotRunning(){
+        Instant prevCursor = Instant.parse("2026-12-19T12:00:00Z");
+        Instant currentCursor = Instant.parse("2026-12-21T12:05:00Z");
+        Instant startedAt = Instant.parse("2026-12-20T12:00:00Z");
+        Instant finishedAt = Instant.parse("2026-12-22T12:00:00Z");
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectPaymentsId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id ,jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "1444",
+                "Payments"
+        );
+
+        SyncJob syncJob = new SyncJob(startedAt);
+        SyncJob savedSyncJob = syncJobRepository.save(syncJob);
+
+        SyncAttempt syncAttempt = new SyncAttempt(savedSyncJob, projectPaymentsId, SourceIdentifier.JIRA, startedAt, prevCursor);
+        syncAttemptService.startSyncAttempt(syncJob.getId(), projectPaymentsId, SourceIdentifier.JIRA);
+        syncJob.complete(SyncJobStatus.SUCCESSFUL, finishedAt);
+
+        assertThrows(IllegalStateException.class,
+                () -> syncAttemptService.startSyncAttempt(syncAttempt.getId(), projectPaymentsId, SourceIdentifier.JIRA)
+        );
+    }
+
 
 }

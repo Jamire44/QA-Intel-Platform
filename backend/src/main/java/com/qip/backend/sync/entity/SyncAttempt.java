@@ -110,10 +110,8 @@ public class SyncAttempt {
         return error;
     }
 
+    public SyncAttempt succeed(Instant syncFinished, Instant newCursor){
 
-
-
-    public void succeed(Instant syncFinished, Instant newCursor){
         if (this.status != SyncJobStatus.RUNNING)
             throw new IllegalStateException("This sync has already concluded");
 
@@ -121,7 +119,7 @@ public class SyncAttempt {
             throw new IllegalArgumentException("Sync Finished should not be null");
 
         if (syncFinished.isBefore(this.startedAt))
-            throw new IllegalStateException("Sync Finished can not be before this current time");
+            throw new IllegalStateException("Sync Finished can not be before Starting time");
 
         if (newCursor  == null)
             throw new IllegalArgumentException("New Cursor should not be null");
@@ -133,8 +131,6 @@ public class SyncAttempt {
         this.finishedAt = syncFinished;
         this.newCursor = newCursor;
     }
-
-
 
     public void failed(Instant finishedAt, String reason){
         if (this.status != SyncJobStatus.RUNNING)
