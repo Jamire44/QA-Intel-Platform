@@ -10,3 +10,15 @@
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/repository/SyncJobRepository.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/service/SyncAttemptService.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/service/SyncJobService.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/DTOs/CreateProjectRequest.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/DTOs/CreateTeamRequest.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/DTOs/ProjectDto.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/DTOs/TeamDto.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/controller/ProjectController.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/controller/TeamController.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/entity/Project.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/entity/Team.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/repository/ProjectRepository.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/repository/TeamRepository.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/service/ProjectService.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/team/service/TeamService.java

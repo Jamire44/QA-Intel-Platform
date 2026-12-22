@@ -110,7 +110,7 @@ public class SyncAttempt {
         return error;
     }
 
-    public SyncAttempt succeed(Instant syncFinished, Instant newCursor){
+    public void succeed(Instant syncFinished, Instant newCursor){
 
         if (this.status != SyncJobStatus.RUNNING)
             throw new IllegalStateException("This sync has already concluded");
