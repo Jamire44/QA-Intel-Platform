@@ -13,7 +13,7 @@ Test Database Docker Command:
 * SyncAttempt LifeCycle ✔
 * Historical cursor retrieval ✔
 * Unit Testing for the previous milestones ✔
-* Team and Project entities
+* Team and Project entities ✔
 * Sync flow
 * Jira integration
 * Testrail integration

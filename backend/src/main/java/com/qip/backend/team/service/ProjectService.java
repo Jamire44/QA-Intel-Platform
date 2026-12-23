@@ -46,12 +46,10 @@ public class ProjectService {
                 .toList();
     }
 
-
-
-
     public ProjectDto getProjectById(Long projectId){
         Project project = projectRepository.findById(projectId)
                 .orElseThrow(NoSuchElementException::new);
+
         return toProjectDto(project);
     }
 
@@ -61,7 +59,6 @@ public class ProjectService {
 
         projectRepository.delete(project);
     }
-
 
 
     private ProjectDto toProjectDto(Project project){
