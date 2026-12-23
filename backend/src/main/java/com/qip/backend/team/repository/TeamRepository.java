@@ -1,5 +1,6 @@
 package com.qip.backend.team.repository;
 
+import com.qip.backend.team.DTOs.TeamDto;
 import com.qip.backend.team.entity.Team;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
