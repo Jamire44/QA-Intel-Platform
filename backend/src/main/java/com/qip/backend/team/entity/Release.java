@@ -1,9 +1,6 @@
 package com.qip.backend.team.entity;
 
-import com.qip.backend.team.DTOs.ReleaseDto;
-import com.qip.backend.team.DTOs.UpdateReleaseRequest;
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
 
 @Entity

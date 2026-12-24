@@ -2,7 +2,7 @@ package com.qip.backend.team.controller;
 
 import com.qip.backend.team.DTOs.CreateReleaseRequest;
 import com.qip.backend.team.DTOs.ReleaseDto;
-import com.qip.backend.team.entity.Release;
+import com.qip.backend.team.DTOs.UpdateReleaseRequest;
 import com.qip.backend.team.service.ReleaseService;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +20,7 @@ public class ReleaseController {
 
     @PostMapping
     public ReleaseDto createRelease(@RequestBody CreateReleaseRequest releaseRequest){
-        return releaseService.createRelease(releaseRequest.jiraId(), releaseRequest.name(), releaseRequest.plannedReleaseDate(), releaseRequest.isReleased(), releaseRequest.project());
+        return releaseService.createRelease(releaseRequest.jiraId(), releaseRequest.name(), releaseRequest.plannedReleaseDate(), releaseRequest.isReleased(), releaseRequest.projectId());
     }
 
     @GetMapping
@@ -34,8 +34,8 @@ public class ReleaseController {
     }
 
     @PutMapping("/{releaseId}")
-    public ReleaseDto updateRelease(@PathVariable Long releaseId, @RequestBody Release release){
-        return releaseService.updateRelease(releaseId, release);
+    public ReleaseDto updateRelease(@PathVariable Long releaseId, @RequestBody UpdateReleaseRequest updateReleaseRequest){
+        return releaseService.updateRelease(releaseId, updateReleaseRequest);
     }
 
     @GetMapping("/project/{projectId}")

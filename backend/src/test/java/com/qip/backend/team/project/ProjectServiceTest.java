@@ -1,4 +1,4 @@
-package com.qip.backend.team;
+package com.qip.backend.team.project;
 
 import com.qip.backend.team.DTOs.ProjectDto;
 import com.qip.backend.team.entity.Project;
