@@ -59,3 +59,6 @@ classpath:/Users/jamiedoyle/.m2/repository/org/springframework/boot/spring-boot-
 classpath:/Users/jamiedoyle/.m2/repository/org/springframework/boot/spring-boot-sql/4.2.1/spring-boot-sql-4.2.1.jar	38497:1797518228000
 classpath:/Users/jamiedoyle/.m2/repository/org/springframework/boot/spring-boot-transaction/4.2.1/spring-boot-transaction-4.2.1.jar	23453:1797518239000
 classpath:/Users/jamiedoyle/.m2/repository/org/springframework/spring-jdbc/7.1.1/spring-jdbc-7.1.1.jar	491363:1797511225000
+classpath:/Users/jamiedoyle/.m2/repository/org/springframework/boot/spring-boot-starter-restclient/4.2.1/spring-boot-starter-restclient-4.2.1.jar	7216:1797518234000
+classpath:/Users/jamiedoyle/.m2/repository/org/springframework/boot/spring-boot-restclient/4.2.1/spring-boot-restclient-4.2.1.jar	47930:1797518227000
+classpath:/Users/jamiedoyle/.m2/repository/org/springframework/boot/spring-boot-http-client/4.2.1/spring-boot-http-client-4.2.1.jar	148945:1797518220000

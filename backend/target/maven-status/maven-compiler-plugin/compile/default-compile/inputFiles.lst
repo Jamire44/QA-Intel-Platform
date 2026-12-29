@@ -1,4 +1,5 @@
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/BackendApplication.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/DTOs/JiraIssue.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/DTOs/SyncAttemptDto.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/DTOs/SyncJobDto.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/controller/SyncJobController.java
@@ -6,6 +7,9 @@
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/entity/SyncJob.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/enums/SourceIdentifier.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/enums/SyncJobStatus.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/jira/JiraConnector.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/jira/JiraReleaseDto.java
+/Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/jira/JiraTranslator.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/repository/SyncAttemptRepository.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/repository/SyncJobRepository.java
 /Users/jamiedoyle/Desktop/QA-Intelligence-Platform/backend/src/main/java/com/qip/backend/sync/service/SyncAttemptService.java

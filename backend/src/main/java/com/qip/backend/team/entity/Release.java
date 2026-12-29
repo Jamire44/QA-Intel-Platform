@@ -9,7 +9,7 @@ public class Release {
 
     protected Release() {}
 
-    public Release(String jiraId, String name, LocalDate plannedReleaseDate, boolean isReleased, Project project) {
+    public Release(String jiraId, String name, LocalDate plannedReleaseDate, Boolean isReleased, Project project) {
 
         if (jiraId == null || jiraId.isBlank())
             throw new IllegalArgumentException("Jira ID can not be blank");
@@ -19,6 +19,10 @@ public class Release {
 
         if (project == null)
             throw new IllegalArgumentException("Project can not be null");
+
+        if (isReleased == null)
+            throw new IllegalArgumentException("isReleased can not be null");
+
 
         this.jiraId = jiraId;
         this.name = name;
@@ -41,7 +45,7 @@ public class Release {
     private LocalDate plannedReleaseDate;
 
     @Column(name = "released", nullable = false)
-    private boolean isReleased;
+    private Boolean isReleased;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "project_id", nullable = false)
