@@ -10,8 +10,9 @@ import java.util.Optional;
 @Repository
 public interface ReleaseRepository extends JpaRepository<Release, Long> {
 
-    List<Release> findAllByProject_id(Long projectId);
+    List<Release> findAllByProjectId(Long projectId);
 
     Optional<Release> findByJiraId(String jiraId);
 
+    Boolean existsByJiraId(String jiraId);
 }

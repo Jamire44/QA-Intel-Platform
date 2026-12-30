@@ -10,6 +10,6 @@ import java.util.Optional;
 @Repository
 public interface ProjectRepository extends JpaRepository<Project, Long> {
 
-    Optional<Project> findByJira_Id(String jiraId);
+    Optional<Project> findByJiraId(String jiraId);
 
 }

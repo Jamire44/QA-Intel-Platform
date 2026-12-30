@@ -1,5 +1,8 @@
 package com.qip.backend.team.service;
 
+import com.qip.backend.sync.jira.JiraConnector;
+import com.qip.backend.sync.jira.JiraReleaseDto;
+import com.qip.backend.sync.jira.JiraTranslator;
 import com.qip.backend.team.DTOs.ReleaseDto;
 import com.qip.backend.team.DTOs.UpdateReleaseRequest;
 import com.qip.backend.team.entity.Project;
@@ -12,16 +15,21 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 @Service
 public class ReleaseService {
 
     private final ReleaseRepository releaseRepository;
     private final ProjectRepository projectRepository;
+    private final JiraConnector jiraConnector;
+    private final JiraTranslator jiraTranslator;
 
-    public ReleaseService(ReleaseRepository releaseRepository, ProjectRepository projectRepository) {
+    public ReleaseService(ReleaseRepository releaseRepository, ProjectRepository projectRepository, JiraConnector jiraConnector, JiraTranslator jiraTranslator) {
         this.releaseRepository = releaseRepository;
         this.projectRepository = projectRepository;
+        this.jiraConnector = jiraConnector;
+        this.jiraTranslator = jiraTranslator;
     }
 
     @Transactional
@@ -62,7 +70,7 @@ public class ReleaseService {
     }
 
     public List<ReleaseDto> getReleasesBelongingToProjectById(Long projectId){
-        List<Release> releases = releaseRepository.findAllByProject_id(projectId);
+        List<Release> releases = releaseRepository.findAllByProjectId(projectId);
         return releases.stream().map(this::toReleaseDto).toList();
     }
 
@@ -71,6 +79,29 @@ public class ReleaseService {
                 .orElseThrow(NoSuchElementException::new);
 
         return toReleaseDto(release);
+    }
+
+    @Transactional
+    public void upsertRelease(JiraReleaseDto jiraReleaseDto){
+
+        Project project = projectRepository.findByJiraId(jiraReleaseDto.jiraProjectId())
+                .orElseThrow(NoSuchElementException::new);
+
+        Optional<Release> release = releaseRepository.findByJiraId(jiraReleaseDto.jiraId());
+
+        if (release.isEmpty()){
+
+            Release newRelease = jiraTranslator.translateJiraRelease(jiraReleaseDto, project);
+            releaseRepository.save(newRelease);
+
+        } else {
+
+            if (!release.get().getProject().getId().equals(project.getId()))
+                throw new IllegalStateException("Release Belongs to a different project");
+
+            UpdateReleaseRequest updateReleaseRequest = new UpdateReleaseRequest(jiraReleaseDto.name(), jiraReleaseDto.plannedReleaseDate(), jiraReleaseDto.isReleased());
+            updateRelease(release.get().getId(), updateReleaseRequest);
+        }
     }
 
     private ReleaseDto toReleaseDto(Release release){

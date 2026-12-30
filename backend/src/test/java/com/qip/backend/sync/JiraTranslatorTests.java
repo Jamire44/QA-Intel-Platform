@@ -22,7 +22,7 @@ public class JiraTranslatorTests {
 
         Project project = new Project(team, "2020", "Cash Payments");
 
-        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("9090", "Release 1.0", localDate, false, 123L);
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("9090", "Release 1.0", localDate, false, "123");
 
         JiraTranslator jiraTranslator = new JiraTranslator();
 
@@ -44,7 +44,7 @@ public class JiraTranslatorTests {
 
         Project project = new Project(team, "2020", "Cash Payments");
 
-        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("9090", "Release 1.0", null, false, 123L);
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("9090", "Release 1.0", null, false, "123");
 
         JiraTranslator jiraTranslator = new JiraTranslator();
 
@@ -69,7 +69,7 @@ public class JiraTranslatorTests {
 
         Project project = new Project(team, "2020", "Cash Payments");
 
-        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("9090", "Release 1.0", localDate, true, 123L);
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("9090", "Release 1.0", localDate, true, "123");
 
         JiraTranslator jiraTranslator = new JiraTranslator();
 
@@ -94,7 +94,7 @@ public class JiraTranslatorTests {
 
         Project project = new Project(team, "2020", "Cash Payments");
 
-        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto(null, "Release 1.0", localDate, false, 123L);
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto(null, "Release 1.0", localDate, false, "123");
 
         JiraTranslator jiraTranslator = new JiraTranslator();
 
@@ -132,7 +132,7 @@ public class JiraTranslatorTests {
 
         Project project = new Project(team, "2020", "Cash Payments");
 
-        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("3030", "Release 1.0", localDate, null, project.getId());
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("3030", "Release 1.0", localDate, null, project.getId().toString());
 
         JiraTranslator jiraTranslator = new JiraTranslator();
 
