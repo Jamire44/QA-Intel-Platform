@@ -1,5 +1,6 @@
 package com.qip.backend.team.release;
 
+import com.qip.backend.sync.jira.JiraReleaseDto;
 import com.qip.backend.team.DTOs.ReleaseDto;
 import com.qip.backend.team.DTOs.UpdateReleaseRequest;
 import com.qip.backend.team.entity.Release;
@@ -15,6 +16,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -643,6 +645,273 @@ public class ReleaseServiceTest {
         );
 
         assertTrue(releaseService.getReleasesBelongingToProjectById(projectId).isEmpty());
+
+    }
+
+
+    @Test
+    void upsertReleaseCreatesNewReleaseSuccess(){
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "5678",
+                "Payments"
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        LocalDate newTime = time.plusDays(7);
+
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("4040", "Release 1.0", newTime, false, "5678");
+
+        Optional<Release> nonExistsRelease = releaseRepository.findByJiraId(jiraReleaseDto.jiraId());
+
+        assertTrue(nonExistsRelease.isEmpty());
+
+        releaseService.upsertRelease(jiraReleaseDto);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        Optional<Release> existsRelease = releaseRepository.findByJiraId(jiraReleaseDto.jiraId());
+
+        assertTrue(existsRelease.isPresent());
+        assertEquals("4040", existsRelease.get().getJiraId());
+        assertEquals("Release 1.0", existsRelease.get().getName());
+        assertEquals(newTime, existsRelease.get().getPlannedReleaseDate());
+        assertFalse(existsRelease.get().isReleased());
+        assertEquals(projectId, existsRelease.get().getProject().getId());
+        assertNotNull(existsRelease.get().getId());
+
+    }
+
+    @Test
+    void upsertReleaseDoesNotCreateDuplicate(){
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "5678",
+                "Payments"
+        );
+
+        jdbcTemplate.update(
+                "INSERT INTO release (jira_id, name, planned_release_date, released, project_id) VALUES (?, ?, ?, ?, ?)",
+                "1010",
+                "Release 1",
+                time,
+                false,
+                projectId
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        LocalDate newTime = time.plusDays(7);
+
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("1010", "Release 1.0", newTime, false, "5678");
+
+        releaseService.upsertRelease(jiraReleaseDto);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Release> releases = releaseRepository.findAllByProjectId(projectId);
+
+        assertTrue(releases.size() == 1);
+    }
+
+    @Test
+    void upsertReleaseUpdateExisting(){
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "5678",
+                "Payments"
+        );
+
+        jdbcTemplate.update(
+                "INSERT INTO release (jira_id, name, planned_release_date, released, project_id) VALUES (?, ?, ?, ?, ?)",
+                "1010",
+                "Release 1",
+                time,
+                false,
+                projectId
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        LocalDate newTime = time.plusDays(7);
+
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("1010", "Release 1.0", newTime, false, "5678");
+
+        releaseService.upsertRelease(jiraReleaseDto);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Release> releases = releaseRepository.findAllByProjectId(projectId);
+
+        assertTrue(releases.stream().anyMatch(r -> r.getJiraId().equals("1010") && r.getName().equals("Release 1.0") && r.getPlannedReleaseDate().equals(newTime)));
+    }
+
+
+    @Test
+    void upsertReleaseKeepsInternalId(){
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "5678",
+                "Payments"
+        );
+
+        Long internalId = jdbcTemplate.queryForObject(
+                "INSERT INTO release (jira_id, name, planned_release_date, released, project_id) VALUES (?, ?, ?, ?, ?) RETURNING id",
+                Long.class,
+                "1010",
+                "Release 1",
+                time,
+                false,
+                projectId
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        LocalDate newTime = time.plusDays(7);
+
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("1010", "Release 1.0", newTime, false, "5678");
+
+        releaseService.upsertRelease(jiraReleaseDto);
+
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Release> releases = releaseRepository.findAllByProjectId(projectId);
+
+        assertTrue(releases.stream().anyMatch(r -> r.getId().equals(internalId)));
+    }
+
+    @Test
+    void upsertReleaseFailsWhenProjectDoesNotExist(){
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "5678",
+                "Payments"
+        );
+
+        jdbcTemplate.update(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?)",
+                teamId,
+                "7890",
+                "Pensions"
+        );
+
+        jdbcTemplate.update(
+                "INSERT INTO release (jira_id, name, planned_release_date, released, project_id) VALUES (?, ?, ?, ?, ?)",
+                "1010",
+                "Release 1",
+                time,
+                false,
+                projectId
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        LocalDate newTime = time.plusDays(7);
+
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("1010", "Release 1.0", newTime, false, "7890");
+
+        assertThrows(IllegalStateException.class,
+                () -> releaseService.upsertRelease(jiraReleaseDto)
+        );
+
+    }
+
+    @Test
+    void upsertReleaseFailsWhenProjectDoesNotMatch(){
+
+        Long teamId = jdbcTemplate.queryForObject(
+                "INSERT INTO team (jira_id, name) VALUES (?, ?) RETURNING id",
+                Long.class,
+                "1234",
+                "Alignment"
+        );
+
+        Long projectId = jdbcTemplate.queryForObject(
+                "INSERT INTO project (team_id, jira_id, name) VALUES (?, ?, ?) RETURNING id",
+                Long.class,
+                teamId,
+                "5678",
+                "Payments"
+        );
+
+        jdbcTemplate.update(
+                "INSERT INTO release (jira_id, name, planned_release_date, released, project_id) VALUES (?, ?, ?, ?, ?)",
+                "1010",
+                "Release 1",
+                time,
+                false,
+                projectId
+        );
+
+        entityManager.flush();
+        entityManager.clear();
+
+        LocalDate newTime = time.plusDays(7);
+
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("1010", "Release 1.0", newTime, false, "7890");
+
+        assertThrows(NoSuchElementException.class,
+                () -> releaseService.upsertRelease(jiraReleaseDto)
+        );
 
     }
 

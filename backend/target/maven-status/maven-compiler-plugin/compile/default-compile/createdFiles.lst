@@ -6,6 +6,7 @@ com/qip/backend/team/controller/ReleaseController.class
 com/qip/backend/sync/entity/SyncJob.class
 com/qip/backend/team/service/ReleaseService.class
 com/qip/backend/team/entity/Release.class
+com/qip/backend/sync/jira/JiraTranslator.class
 com/qip/backend/sync/controller/SyncJobController.class
 com/qip/backend/team/service/ProjectService.class
 com/qip/backend/sync/service/SyncAttemptService.class
@@ -16,6 +17,7 @@ com/qip/backend/team/service/TeamService.class
 com/qip/backend/team/repository/ReleaseRepository.class
 com/qip/backend/sync/DTOs/SyncJobDto.class
 com/qip/backend/sync/DTOs/SyncAttemptDto.class
+com/qip/backend/sync/jira/JiraReleaseDto.class
 com/qip/backend/team/entity/Team.class
 com/qip/backend/team/DTOs/CreateReleaseRequest.class
 com/qip/backend/team/controller/TeamController.class
@@ -23,9 +25,13 @@ com/qip/backend/team/DTOs/CreateProjectRequest.class
 com/qip/backend/sync/repository/SyncAttemptRepository.class
 com/qip/backend/sync/enums/SyncJobStatus.class
 com/qip/backend/team/entity/Project.class
+com/qip/backend/sync/jira/JiraConnector$1.class
 com/qip/backend/team/DTOs/ProjectDto.class
+com/qip/backend/sync/jira/JiraConnector.class
 com/qip/backend/team/controller/ProjectController.class
 com/qip/backend/BackendApplication.class
+com/qip/backend/sync/jira/JiraSyncService.class
 com/qip/backend/team/DTOs/TeamDto.class
 com/qip/backend/sync/service/SyncJobService.class
+com/qip/backend/sync/DTOs/JiraIssue.class
 com/qip/backend/sync/entity/SyncAttempt.class
