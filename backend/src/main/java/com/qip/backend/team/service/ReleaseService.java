@@ -89,6 +89,8 @@ public class ReleaseService {
 
         Optional<Release> release = releaseRepository.findByJiraId(jiraReleaseDto.jiraId());
 
+        System.out.println("Jira project ID: " + jiraReleaseDto.jiraProjectId());
+
         if (release.isEmpty()){
 
             Release newRelease = jiraTranslator.translateJiraRelease(jiraReleaseDto, project);

@@ -30,6 +30,7 @@ com/qip/backend/team/DTOs/ProjectDto.class
 com/qip/backend/sync/jira/JiraConnector.class
 com/qip/backend/team/controller/ProjectController.class
 com/qip/backend/BackendApplication.class
+com/qip/backend/sync/jira/JiraSyncService.class
 com/qip/backend/team/DTOs/TeamDto.class
 com/qip/backend/sync/service/SyncJobService.class
 com/qip/backend/sync/DTOs/JiraIssue.class

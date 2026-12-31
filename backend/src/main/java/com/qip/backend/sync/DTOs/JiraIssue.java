@@ -1,17 +1,12 @@
 package com.qip.backend.sync.DTOs;
 
-import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-public record JiraIssue(
-        Long id,
-        String jiraId,
-        String issueKey,
-        String summary,
-        String issueType,
-        String status,
-        String priority,
-        LocalDate createdAt,
-        LocalDate updatedAt,
-        LocalDate closedAt
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record JiraIssue (
+        @JsonProperty("id") String jiraId,
+        @JsonProperty("key") String issueKey,
+        JiraIssueFields fields
 )
 {}

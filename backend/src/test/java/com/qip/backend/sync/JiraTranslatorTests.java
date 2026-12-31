@@ -132,7 +132,7 @@ public class JiraTranslatorTests {
 
         Project project = new Project(team, "2020", "Cash Payments");
 
-        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("3030", "Release 1.0", localDate, null, project.getId().toString());
+        JiraReleaseDto jiraReleaseDto = new JiraReleaseDto("3030", "Release 1.0", localDate, null, "1");
 
         JiraTranslator jiraTranslator = new JiraTranslator();
 
